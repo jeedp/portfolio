@@ -6,21 +6,31 @@
 <title>Page not found · Jed B. Padro</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/portfolio/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  // Same theme as the portfolio: light unless the visitor chose dark there.
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t } catch (e) {}
+</script>
 <style>
-  :root { color-scheme: dark; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #070b14; color: #b6c2d4; font: 400 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px; }
-  main { max-width: 480px; }
-  code { font: 500 15px ui-monospace, Consolas, monospace; color: #22d3ee; }
-  h1 { margin: 12px 0 8px; color: #e8eef8; font-size: 34px; letter-spacing: -.02em; }
-  a { display: inline-flex; margin-top: 20px; padding: 11px 20px; border-radius: 12px; background: #22d3ee; color: #04121a; font-weight: 600; text-decoration: none; }
+  :root { --page: #efeeeb; --sheet: #ffffff; --ink: #2b2b2b; --body: #525252; --muted: #7a7a7a; --accent: #e5472b; color-scheme: light; }
+  :root[data-theme="dark"] { --page: #0e0e0e; --sheet: #171717; --ink: #f0efed; --body: #b5b3af; --muted: #8a8884; --accent: #ff5a3c; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; background: var(--page); color: var(--body); font: 400 17px/1.6 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { width: min(560px, 100%); padding: 48px 40px; border-radius: 24px; background: var(--sheet); }
+  p.code { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  h1 { margin: 10px 0 8px; color: var(--ink); font-size: 34px; line-height: 1.15; letter-spacing: -.02em; }
+  p { margin: 0; }
+  a { display: inline-flex; margin-top: 28px; height: 48px; align-items: center; padding: 0 24px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 500; font-size: 15px; text-decoration: none; }
   a:hover { filter: brightness(1.1); }
+  @media (max-width: 480px) { main { padding: 36px 24px; } h1 { font-size: 28px; } }
 </style>
 </head>
 <body>
 <main>
-  <code>404 · page not found</code>
-  <h1>This page doesn't exist.</h1>
-  <p>The link may be old or mistyped. Everything on this site lives on one page.</p>
+  <p class="code">404 · Page not found</p>
+  <h1>This page doesn’t exist.</h1>
+  <p>The link may be old or mistyped. Everything on this site is on one page.</p>
   <a href="/portfolio/">Back to the portfolio</a>
 </main>
 </body>
