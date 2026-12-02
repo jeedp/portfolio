@@ -169,7 +169,8 @@ export function Hero() {
         </div>
       </div>
 
-      <In at={0.6} ready={ready} y={24} className="lg:col-span-6">
+      {/* Hidden on phones: the screenshots are too small to read there, and the project slides follow right after. */}
+      <In at={0.6} ready={ready} y={24} className="hidden sm:block lg:col-span-6">
         <Collage />
       </In>
     </section>
