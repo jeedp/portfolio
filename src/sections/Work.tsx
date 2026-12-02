@@ -69,13 +69,15 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
 }
 
 /** One project: its real screenshots beside what it is, what I did, the stack and the links. */
-function ProjectSlide({ project, n, total, onOpen }: { project: Project; n: number; total: number; onOpen: () => void }) {
+function ProjectSlide({ project, n, total, onOpen, clip }: { project: Project; n: number; total: number; onOpen: () => void; clip?: number }) {
   return (
     <article
       id={project.id}
       aria-labelledby={`t-${project.id}`}
       aria-roledescription="slide"
       aria-label={`${n} of ${total}`}
+      // Slides off screen are capped at the track's height, so a taller one can't leave room to scroll down into.
+      style={clip ? { maxHeight: clip, overflow: 'hidden' } : undefined}
       className="grid w-full shrink-0 snap-start snap-always scroll-mt-8 items-start gap-8 lg:grid-cols-12 lg:gap-14"
     >
       <div className="lg:col-span-7">
@@ -185,9 +187,9 @@ export function Work() {
             if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1) }
           }}
           style={{ height }}
-          className="flex items-start snap-x snap-mandatory gap-0 overflow-x-auto overscroll-x-contain rounded-[22px] transition-[height] duration-500 ease-out-expo [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex items-start snap-x snap-mandatory gap-0 overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-[22px] transition-[height] duration-500 ease-out-expo [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {projects.map((p, i) => <ProjectSlide key={p.id} project={p} n={i + 1} total={total} onOpen={() => setOpen(i)} />)}
+          {projects.map((p, i) => <ProjectSlide key={p.id} project={p} n={i + 1} total={total} onOpen={() => setOpen(i)} clip={i === active ? undefined : height} />)}
         </div>
       </Reveal>
 
