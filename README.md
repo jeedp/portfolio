@@ -1,5 +1,3 @@
-# Portfolio
-
 My personal portfolio and résumé
 
 **Live:** https://jeedp.github.io/portfolio/
