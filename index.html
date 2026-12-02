@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Jed B. Padro · Computer Engineering Student</title>
+    <meta name="description" content="Portfolio and online résumé of Jed B. Padro, a Computer Engineering student at Southern Leyte State University building desktop, IoT and web systems." />
+    <meta name="author" content="Jed B. Padro" />
+    <meta name="theme-color" content="#efeeeb" />
+    <link rel="canonical" href="https://jeedp.github.io/portfolio/" />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Jed B. Padro · Computer Engineering Student" />
+    <meta property="og:description" content="Desktop, IoT and web projects by a Computer Engineering student at SLSU." />
+    <meta property="og:url" content="https://jeedp.github.io/portfolio/" />
+    <meta property="og:image" content="https://jeedp.github.io/portfolio/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Jed B. Padro, Computer Engineering student, beside a screenshot of his SLSU campus wayfinding kiosk" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <script>
+      // Apply the saved theme before the first paint so the page never flashes.
+      try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t } catch (e) {}
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jed B. Padro",
+        "jobTitle": "Computer Engineering Student",
+        "alumniOf": "Southern Leyte State University",
+        "url": "https://jeedp.github.io/portfolio/",
+        "sameAs": ["https://github.com/jeedp", "https://www.linkedin.com/in/jed-padro-ba9563299/"]
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Loading screen: a brief pulsing dot while the fonts load (first visit in a session only). -->
+    <style>
+      #boot { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #efeeeb; transition: opacity .4s ease, visibility .4s; }
+      [data-theme="dark"] #boot { background: #0e0e0e; }
+      #boot span { width: 44px; height: 44px; border-radius: 50%; background: #e5472b; animation: boot-pulse 1s ease-in-out infinite; }
+      [data-theme="dark"] #boot span { background: #ff5a3c; }
+      #boot.done { opacity: 0; visibility: hidden; }
+      @keyframes boot-pulse { 0% { transform: scale(0); } 100% { transform: scale(1); opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { #boot span { animation: none; opacity: .5; transform: scale(.4); } }
+    </style>
+    <div id="boot" role="status" aria-label="Loading"><span></span></div>
+    <script>
+      // Show the dot only until the fonts are ready (at most ~1 s), never waiting for images,
+      // and skip it entirely on repeat views in the same browser session.
+      (function () {
+        var start = Date.now(), finished = false, seen = false
+        try { seen = sessionStorage.getItem('jp-seen') === '1'; sessionStorage.setItem('jp-seen', '1') } catch (e) {}
+        function reveal(minMs) {
+          if (finished) return; finished = true
+          setTimeout(function () {
+            var b = document.getElementById('boot')
+            window.__appReady = true
+            window.dispatchEvent(new Event('app:ready'))
+            if (b) { b.classList.add('done'); setTimeout(function () { b.remove() }, 450) }
+          }, Math.max(0, minMs - (Date.now() - start)))
+        }
+        if (seen) { var b = document.getElementById('boot'); if (b) b.remove(); window.__appReady = true; return }
+        var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()
+        Promise.race([fonts, new Promise(function (r) { setTimeout(r, 1000) })]).then(function () { reveal(450) })
+        setTimeout(function () { reveal(0) }, 1200) // hard cap
+      })()
+    </script>
+    <div id="root"></div>
+    <noscript>This portfolio needs JavaScript. You can also see Jed's work at https://github.com/jeedp.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
