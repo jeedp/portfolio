@@ -92,7 +92,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
   ])}
   ${job('Flood-Aware Jeepney Rerouting', 'Data science challenge, Team Bangan · Python, scikit-learn, pandas, NetworkX', '2024', [
     'Built the Random Forest flood prediction model on UMAP features, validated with 10-fold cross-validation.',
-    'Optimised and parallelised the Monte Carlo simulation and graph search used to reroute jeepneys.',
+    'Optimized and parallelized the Monte Carlo simulation and graph search used to reroute jeepneys.',
   ])}
   ${job('Smart Parking Gate System', 'Team project, hardware built by teammates · C++, ESP32, FreeRTOS, Firebase, JavaScript', '2026', [
     'Wrote the ESP32 firmware for RFID entry, the two servo gates and the free-space count.',
