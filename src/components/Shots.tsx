@@ -51,7 +51,7 @@ export function Shots({ project, caption, eager = false, className = '' }: { pro
       )}
       {(project.video || project.shotLabel) && (
         <span className="pointer-events-none absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-ink/85 px-2.5 py-1 text-[12px] font-medium text-sheet backdrop-blur sm:left-6 sm:top-6">
-          {project.video ? 'Recorded demo' : project.shotLabel}
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />{project.video ? 'Recorded demo' : project.shotLabel}
         </span>
       )}
       {project.shotCredit && (
