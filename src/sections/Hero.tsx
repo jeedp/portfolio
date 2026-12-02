@@ -9,36 +9,124 @@ import { GitHubIcon, LinkedInIcon } from '../components/SocialIcons'
 const ease = [0.16, 1, 0.3, 1] as const
 const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`
 
-/** A screenshot in the same thin window frame the project slides use. */
-function Frame({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
+/** A screenshot in a thin window frame. */
+function Frame({ src, alt, className = '', style }: { src: string; alt: string; className?: string; style?: React.CSSProperties }) {
   return (
-    <div className={`overflow-hidden rounded-xl border border-line bg-sheet shadow-[0_22px_45px_-20px_rgb(0_0_0/0.45)] ${className}`}>
-      <div aria-hidden="true" className="flex h-5 items-center gap-1 border-b border-line px-2.5">
-        <span className="size-1.5 rounded-full bg-line-strong" /><span className="size-1.5 rounded-full bg-line-strong" /><span className="size-1.5 rounded-full bg-line-strong" />
+    <div style={style} className={`overflow-hidden rounded-[8px] border border-line bg-sheet shadow-[0_24px_50px_-22px_rgb(0_0_0/0.45)] ${className}`}>
+      <div aria-hidden="true" className="flex h-4 items-center gap-1 border-b border-line px-2">
+        <span className="size-1 rounded-full bg-line-strong" /><span className="size-1 rounded-full bg-line-strong" /><span className="size-1 rounded-full bg-line-strong" />
       </div>
       <FadeImg src={asset(src)} alt={alt} fetchPriority="high" className="block w-full" />
     </div>
   )
 }
 
-/** All three projects at once, overlapping; every image is a real screenshot. Links to Selected Work. */
-function Collage() {
+/** A cropped piece of a real screen (a dialog, a panel, a phone screen) as a small card. */
+function Card({ src, alt, className = '', radius = 'rounded-[10px]' }: { src: string; alt: string; className?: string; radius?: string }) {
+  return (
+    <div className={`absolute transition-transform duration-700 ease-out-expo ${className}`}>
+      <FadeImg src={asset(src)} alt={alt} className={`block w-full border border-line shadow-[0_22px_45px_-18px_rgb(0_0_0/0.5)] ${radius}`} />
+    </div>
+  )
+}
+
+/** Holds one piece of the collage: on load it starts small at the centre of the panel and grows out to its place. */
+function Spread({ i, ready, children }: { i: number; ready: boolean; children: React.ReactNode }) {
+  return (
+    <motion.div
+      className="pointer-events-none absolute inset-0"
+      initial={{ scale: 0.15, opacity: 0 }}
+      animate={ready ? { scale: 1, opacity: 1 } : undefined}
+      transition={{ delay: 0.75 + i * 0.06, duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+/**
+ * All four projects in one crowded composition, every piece a real screen: the kiosk's home screen, a route and
+ * its QR hand-off; the flood-rerouting road graph; the parking dashboard and its Bluetooth controls; TrainSMART's
+ * login, profile chart and a workout in progress. On load the pieces spread out from the centre; they sit at angles,
+ * spill over the panel's edges and fan out a little more on hover. Links to Selected Work.
+ */
+function Collage({ ready }: { ready: boolean }) {
   const byId = (id: string) => projects.find(p => p.id === id)!
-  const [kiosk, parking, trainsmart] = [byId('wayfinding'), byId('parking'), byId('trainsmart')]
-  const move = 'transition-transform duration-700 ease-out-expo'
+  const [kiosk, jeepney, parking, trainsmart] = [byId('wayfinding'), byId('jeepney'), byId('parking'), byId('trainsmart')]
+  const piece = 'absolute transition-transform duration-700 ease-out-expo'
   return (
     <a href="#work" className="group block" aria-label={`Selected work: ${projects.length} projects. Go to the projects.`}>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-panel">
-        <Frame src={kiosk.shots[0].src} alt={kiosk.shots[0].alt} className={`absolute left-[4%] top-[6%] w-[74%] ${move} group-hover:-translate-y-1`} />
-        <Frame src={parking.shots[0].src} alt={parking.shots[0].alt} className={`absolute bottom-[5%] right-[4%] w-[46%] ${move} group-hover:translate-y-1`} />
-        <FadeImg
-          src={asset(trainsmart.shots[1].src)}
-          alt={trainsmart.shots[1].alt}
-          className={`absolute bottom-[6%] left-[8%] w-[19%] rounded-xl border border-line shadow-[0_22px_45px_-20px_rgb(0_0_0/0.55)] ${move} group-hover:-translate-y-1.5`}
-        />
+      {/* The panel is only a backdrop: the screens crowd it and spill over its edges. */}
+      <div className="relative aspect-[5/4] rounded-[8px] bg-panel">
+        {/* Back layer */}
+        <Spread i={0} ready={ready}>
+          <Frame
+            src={kiosk.shots[0].src}
+            alt={kiosk.shots[0].alt}
+            className={`${piece} -left-[9%] -top-[7%] w-[60%] -rotate-[6deg] group-hover:-translate-x-3 group-hover:-translate-y-2 group-hover:-rotate-[8deg]`}
+          />
+        </Spread>
+        <Spread i={1} ready={ready}>
+          <div className={`${piece} -right-[7%] -top-[9%] w-[40%] rotate-[7deg] group-hover:translate-x-3 group-hover:-translate-y-3 group-hover:rotate-[9deg]`}>
+            <div className="overflow-hidden rounded-[8px] border border-line bg-sheet p-1.5 shadow-[0_20px_40px_-20px_rgb(0_0_0/0.4)]">
+              <FadeImg src={asset(jeepney.shots[0].src)} alt={jeepney.shots[0].alt} className="aspect-square w-full rounded-[5px] object-cover" />
+            </div>
+          </div>
+        </Spread>
+        <Spread i={2} ready={ready}>
+          <Card
+            src="projects/hero-parking-ble.webp"
+            alt="The parking dashboard's Bluetooth control panel: connect, open gate, close gate"
+            className="-right-[8%] top-[24%] w-[19%] rotate-[11deg] group-hover:translate-x-3 group-hover:rotate-[13deg]"
+          />
+        </Spread>
+        <Spread i={3} ready={ready}>
+          <Card
+            src={trainsmart.shots[0].src}
+            alt={trainsmart.shots[0].alt}
+            className="-bottom-[10%] -left-[6%] w-[16%] -rotate-[15deg] group-hover:-translate-x-3 group-hover:translate-y-2 group-hover:-rotate-[18deg]"
+          />
+        </Spread>
+        {/* Middle layer: the kiosk with a walking route, and its QR hand-off dialog. */}
+        <Spread i={4} ready={ready}>
+          <Frame
+            src="projects/wayfinding-route.webp"
+            alt="The SLSU campus kiosk showing a 2-minute walking route to the Library"
+            className={`${piece} left-[9%] top-[13%] w-[72%] -rotate-[2deg] group-hover:-translate-y-1.5 group-hover:-rotate-[3deg]`}
+          />
+        </Spread>
+        <Spread i={5} ready={ready}>
+          <Card
+            src="projects/hero-kiosk-qr.webp"
+            alt="The kiosk's QR dialog for taking the directions to the Library on a phone"
+            className="-top-[6%] left-[53%] w-[18%] rotate-[5deg] group-hover:-translate-y-3 group-hover:rotate-[7deg]"
+          />
+        </Spread>
+        {/* Front layer */}
+        <Spread i={6} ready={ready}>
+          <Frame
+            src={parking.shots[0].src}
+            alt={parking.shots[0].alt}
+            className={`${piece} -bottom-[9%] -right-[7%] w-[52%] rotate-[4deg] group-hover:translate-x-3 group-hover:translate-y-3 group-hover:rotate-[5deg]`}
+          />
+        </Spread>
+        <Spread i={7} ready={ready}>
+          <Card
+            src="projects/hero-trainsmart-profile.webp"
+            alt="TrainSMART's profile: 26 workouts and a chart of workouts per week"
+            className="-bottom-[6%] left-[7%] w-[16%] -rotate-[6deg] group-hover:-translate-x-1 group-hover:translate-y-2 group-hover:-rotate-[8deg]"
+          />
+        </Spread>
+        <Spread i={8} ready={ready}>
+          <Card
+            src="projects/hero-trainsmart-workout.webp"
+            alt="TrainSMART with a Legs workout in progress: the timer running and sets for barbell squats"
+            className="-bottom-[12%] left-[21%] w-[16%] rotate-[4deg] group-hover:translate-y-3 group-hover:rotate-[6deg]"
+          />
+        </Spread>
       </div>
-      <div className="mt-4 flex items-end justify-between gap-6 px-1">
-        <p className="eyebrow">Selected work · {projects.length} projects</p>
+      <div className="mt-14 flex items-end justify-between gap-6 px-1">
+        <p className="eyebrow"><span aria-hidden="true" className="mr-2 inline-block size-1.5 rounded-full bg-accent align-middle" />Selected work · {projects.length} projects</p>
         <span className="inline-flex shrink-0 items-center gap-1.5 text-[15px] font-medium text-accent-text">
           See all <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
         </span>
@@ -69,7 +157,7 @@ function In({ at, ready, y = 14, className = '', children }: { at: number; ready
   )
 }
 
-/** The name on two big lines with the pitch below it; the collage of all three projects beside it. */
+/** The name on two big lines with the pitch below it; a collage of all four projects beside it. */
 export function Hero() {
   const ready = useAppReady()
   const still = useReducedMotion()
@@ -169,9 +257,9 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Hidden on phones: the screenshots are too small to read there, and the project slides follow right after. */}
+      {/* Hidden on phones: the project slides follow right after. */}
       <In at={0.6} ready={ready} y={24} className="hidden sm:block lg:col-span-6">
-        <Collage />
+        <Collage ready={ready} />
       </In>
     </section>
   )
