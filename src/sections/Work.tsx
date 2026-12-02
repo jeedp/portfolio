@@ -61,7 +61,7 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
             </div>
           )}
           <div><h4 className="eyebrow">Status</h4><p className="mt-3 text-ink">{project.availability}</p></div>
-          <div className="flex flex-wrap gap-2">{project.tech.map(t => <TechBadge key={t} name={t} size="sm" />)}</div>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">{project.tech.map(t => <TechBadge key={t} name={t} size="sm" />)}</div>
         </div>
       </div>
     </dialog>
@@ -100,7 +100,7 @@ function ProjectSlide({ project, n, total, onOpen, clip }: { project: Project; n
           </p>
         )}
 
-        <div className="mt-6 flex flex-wrap gap-2">{project.tech.map(t => <TechBadge key={t} name={t} size="sm" />)}</div>
+        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2">{project.tech.map(t => <TechBadge key={t} name={t} size="sm" />)}</div>
 
         <div className="mt-8 flex flex-wrap gap-3">
           <button type="button" onClick={onOpen} aria-haspopup="dialog" className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[15px] font-medium text-sheet transition-[opacity,transform] hover:opacity-90 active:scale-[.97]">

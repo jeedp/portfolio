@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { about, certificates, education, profile, scholarship, seniorHigh, skills, timeline } from '../data/profile'
 import { SectionTitle } from '../components/Chrome'
-import { TechBadge } from '../components/TechBadge'
+import { BrandIcon } from '../components/BrandIcon'
 import { Reveal } from '../components/Reveal'
 
 function Sub({ children, id }: { children: string; id: string }) {
@@ -94,11 +94,20 @@ export function About() {
           <Sub id="tools-title">Toolkit</Sub>
           <p className="mt-4 max-w-[34ch] text-muted">What I’ve used in coursework, projects and my internship.</p>
         </div>
-        <dl className="space-y-5 sm:space-y-7 lg:col-span-8">
+        {/* A spec sheet: each category beside a grid of its tools, separated by hairlines. */}
+        <dl className="border-t border-line lg:col-span-8">
           {skills.map(g => (
-            <div key={g.name} className="grid gap-2 sm:grid-cols-[160px_1fr] sm:gap-8">
-              <dt className="text-[15px] font-medium text-ink sm:pt-1.5">{g.name}</dt>
-              <dd className="flex flex-wrap gap-1.5 sm:gap-2">{g.items.map(t => <TechBadge key={t} name={t} size="sm" />)}</dd>
+            <div key={g.name} className="grid gap-3 border-b border-line py-5 sm:grid-cols-[160px_1fr] sm:gap-8">
+              <dt className="text-[15px] font-medium text-ink sm:pt-2">{g.name}</dt>
+              <dd>
+                <ul className="grid grid-cols-2 gap-x-6 md:grid-cols-3">
+                  {g.items.map(t => (
+                    <li key={t} className="flex items-center gap-2.5 py-2 text-[15px] text-ink">
+                      <BrandIcon name={t} className="size-[18px]" />{t}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
             </div>
           ))}
         </dl>

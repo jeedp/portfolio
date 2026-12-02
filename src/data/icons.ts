@@ -43,6 +43,8 @@ export const brands: Record<string, Brand> = {
   'VS Code': { title: 'VS Code', hex: '#2f80ed', letters: 'VS' },
   'Visual Studio': { title: 'Visual Studio', hex: '#865fc5', letters: 'VS' },
   'Arduino IDE': { ...si(siArduino), title: 'Arduino IDE' },
+  'Java': { title: 'Java', hex: '#e76f00', letters: 'J' },
+  'Laragon': { title: 'Laragon', hex: '#0e83cd', letters: 'L' },
   'Claude': si(siClaude),
   'ChatGPT': { title: 'ChatGPT', hex: '#10a37f', letters: 'G' },
   'PlatformIO': si(siPlatformio),
