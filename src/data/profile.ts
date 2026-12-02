@@ -21,10 +21,10 @@ export const profile = {
 
 export const about = {
   paragraphs: [
-    "I'm a Computer Engineering student at Southern Leyte State University. I like figuring out how things work and building things that solve real problems.",
-    "My projects range from user interfaces to circuit boards. I've built desktop applications and web-based systems, and I've worked with microcontrollers, embedded systems and IoT devices. Moving between them has taught me to keep the whole system in mind while paying close attention to the small details that decide whether it actually works.",
-    "I'm comfortable with problems I haven't seen before. I'd rather learn a new tool and get an idea working than stay in one lane.",
-    "Right now I'm going deeper into software engineering, AI and machine learning, and data engineering. My goal is to build systems that people actually use and that hold up as they grow.",
+    "I'm a Computer Engineering student at Southern Leyte State University. I like figuring out how things work, and I learn best by building something with what I've studied.",
+    "My projects range from a Windows desktop app to the ESP32 firmware of a parking gate. For my thesis, a campus map kiosk that runs on a Raspberry Pi, the floor drawings were 14 MB each, too heavy for the Pi, so I cut them to under 3 MB per floor.",
+    "I don't mind working outside what I already know. In 2024 my team entered the Philippine Junior Data Science Challenge. I built the flood prediction model and sped up the rerouting simulation, and we placed in the Top 10.",
+    "Right now I'm going deeper into software engineering, machine learning and data engineering.",
   ],
 }
 
