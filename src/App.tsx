@@ -12,8 +12,8 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sheet">Skip to content</a>
-      <div id="top" className="sm:px-6 sm:py-8 lg:py-10">
-        <div className="sheet mx-auto max-w-[1240px] sm:rounded-[24px]">
+      <div id="top" className="sm:px-6 sm:py-8 lg:py-16">
+        <div className="sheet mx-auto max-w-[1152px] sm:rounded-[8px]">
           <Header theme={theme} onToggleTheme={toggle} />
           <SideRail />
           <main id="main" className="px-5 sm:px-8 md:px-12 xl:pl-28">

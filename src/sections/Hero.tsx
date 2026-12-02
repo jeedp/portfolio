@@ -82,7 +82,7 @@ export function Hero() {
   )
 
   return (
-    <section aria-labelledby="hero-title" className="grid items-center gap-12 pb-16 pt-10 md:pt-12 lg:grid-cols-12 lg:gap-14 lg:pb-24">
+    <section aria-labelledby="hero-title" className="grid items-center gap-12 pb-20 pt-12 md:pt-16 lg:grid-cols-12 lg:gap-16 lg:pb-20">
       <div className="lg:col-span-6">
         <div className="flex items-center gap-4">
           <motion.img
@@ -104,7 +104,7 @@ export function Hero() {
 
         {/* Name first in the markup (so it reads "Jed B. Padro Computer Engineering Student"), title shown on top. */}
         <h1 id="hero-title" className="mt-8 flex flex-col-reverse">
-          <span className="mt-4 block text-[64px] font-black uppercase leading-[0.9] tracking-[-0.035em] sm:text-[96px] xl:text-[112px]">
+          <span className="mt-4 block text-[64px] font-black uppercase leading-[0.9] tracking-[-0.035em] sm:text-[88px] xl:text-[100px]">
             {line(first, 0.45)}{' '}
             {line(last, 0.55)}
           </span>{' '}

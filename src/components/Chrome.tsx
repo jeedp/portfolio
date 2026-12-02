@@ -16,7 +16,7 @@ export function Logo({ className = '' }: { className?: string }) {
 /** A section heading: title, subtitle and a short accent rule. */
 export function SectionTitle({ id, title, subtitle }: { id: string; title: string; subtitle: string }) {
   return (
-    <header className="mb-12 md:mb-16">
+    <header className="mb-14 md:mb-20">
       <h2 id={id} className="text-[32px] font-bold leading-tight tracking-[-0.02em] md:text-[40px]">{title}</h2>
       <p className="mt-1 text-[17px] text-muted">{subtitle}</p>
       <span aria-hidden="true" className="mt-4 block h-[2px] w-16 bg-accent" />
@@ -28,7 +28,7 @@ const navIcons = { work: Briefcase, about: User, experience: Milestone, contact:
 
 export function Header({ theme, onToggleTheme }: { theme: 'light' | 'dark'; onToggleTheme: () => void }) {
   return (
-    <header className="flex items-center justify-between gap-4 px-5 pt-6 sm:px-8 md:px-12 md:pt-8">
+    <header className="flex items-center justify-between gap-4 px-5 pt-6 sm:px-8 md:px-12 md:pt-8 xl:px-8">
       <div className="flex items-center gap-6 md:gap-12">
         <Logo />
         <a href={`mailto:${profile.email}`} className="hidden items-center gap-2 text-[14px] font-medium text-body transition-colors hover:text-ink lg:inline-flex">
@@ -78,7 +78,7 @@ const socials = [
 /** The vertical rail of social links that follows the page on wide screens. */
 export function SideRail() {
   return (
-    <aside aria-label="Profiles" className="fixed top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-4 xl:flex" style={{ left: 'max(1.25rem, calc((100vw - 1240px) / 2 + 2.25rem))' }}>
+    <aside aria-label="Profiles" className="fixed top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-4 xl:flex" style={{ left: 'max(1.25rem, calc((100vw - 1152px) / 2 + 1.5rem))' }}>
       {socials.map(({ href, label, Icon }) => (
         <a key={label} href={href} aria-label={label} className="grid size-9 place-items-center rounded-full text-muted transition-[color,transform] hover:-translate-y-0.5 hover:text-accent">
           <Icon className="size-5" />

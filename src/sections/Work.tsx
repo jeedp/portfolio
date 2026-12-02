@@ -78,7 +78,7 @@ function ProjectSlide({ project, n, total, onOpen, clip }: { project: Project; n
       aria-label={`${n} of ${total}`}
       // Slides off screen are capped at the track's height, so a taller one can't leave room to scroll down into.
       style={clip ? { maxHeight: clip, overflow: 'hidden' } : undefined}
-      className="grid w-full shrink-0 snap-start snap-always scroll-mt-8 items-start gap-8 lg:grid-cols-12 lg:gap-14"
+      className="grid w-full shrink-0 snap-start snap-always scroll-mt-8 items-start gap-10 lg:grid-cols-12 lg:gap-16"
     >
       <div className="lg:col-span-7">
         <Shots project={project} />
@@ -89,7 +89,7 @@ function ProjectSlide({ project, n, total, onOpen, clip }: { project: Project; n
         <p className="mt-4 leading-relaxed">{project.summary}</p>
 
         <h4 className="eyebrow mt-7">What I did</h4>
-        <ul className="mt-3 space-y-1.5 text-[16px] text-ink">
+        <ul className="mt-4 space-y-2.5 text-[16px] text-ink">
           {project.contributions.map(c => <li key={c} className="flex gap-3"><span aria-hidden="true" className="mt-[12px] h-[2px] w-3 shrink-0 bg-accent" />{c}</li>)}
         </ul>
 
@@ -170,7 +170,7 @@ export function Work() {
   }
 
   return (
-    <section aria-labelledby="work" className="py-16 md:py-24">
+    <section aria-labelledby="work" className="py-20 md:py-28">
       <div className="flex flex-wrap items-end justify-between gap-x-8">
         <SectionTitle id="work" title="Selected Work" subtitle="Four projects I’ve built, alone and in teams." />
         <div className="mb-12 flex items-center gap-5 md:mb-16">

@@ -15,7 +15,7 @@ export function About() {
   const degree = timeline.find(t => t.type === 'education')
   const certs = certificates.filter(c => !c.placeholder)
   return (
-    <section aria-labelledby="about" className="py-16 md:py-24">
+    <section aria-labelledby="about" className="py-20 md:py-28">
       <SectionTitle id="about" title="About Me" subtitle="My background and experience." />
 
       {/* Bio and portrait */}
@@ -37,7 +37,7 @@ export function About() {
       </div>
 
       {/* Education */}
-      <div className="mt-16 md:mt-24 grid gap-10 lg:grid-cols-12 lg:gap-16" aria-labelledby="edu-title">
+      <div className="mt-20 md:mt-32 grid gap-10 lg:grid-cols-12 lg:gap-16" aria-labelledby="edu-title">
         <div className="lg:col-span-4">
           <Sub id="edu-title">Education</Sub>
           <p className="mt-4 max-w-[34ch] text-muted">Where I’ve studied.</p>
@@ -67,7 +67,7 @@ export function About() {
       </div>
 
       {/* Experience */}
-      <div id="experience" className="mt-16 md:mt-24 grid scroll-mt-8 gap-10 lg:grid-cols-12 lg:gap-16" aria-labelledby="exp-title">
+      <div id="experience" className="mt-20 md:mt-32 grid scroll-mt-8 gap-10 lg:grid-cols-12 lg:gap-16" aria-labelledby="exp-title">
         <div className="lg:col-span-4">
           <Sub id="exp-title">Experience</Sub>
           <p className="mt-4 max-w-[34ch] text-muted">My thesis and internship, newest first.</p>
@@ -89,12 +89,12 @@ export function About() {
       </div>
 
       {/* Toolkit */}
-      <div className="mt-16 md:mt-24 grid gap-10 lg:grid-cols-12 lg:gap-16" aria-labelledby="tools-title">
+      <div className="mt-20 md:mt-32 grid gap-10 lg:grid-cols-12 lg:gap-16" aria-labelledby="tools-title">
         <div className="lg:col-span-4">
           <Sub id="tools-title">Toolkit</Sub>
           <p className="mt-4 max-w-[34ch] text-muted">What I’ve used in coursework, projects and my internship.</p>
         </div>
-        <dl className="space-y-4 sm:space-y-6 lg:col-span-8">
+        <dl className="space-y-5 sm:space-y-7 lg:col-span-8">
           {skills.map(g => (
             <div key={g.name} className="grid gap-2 sm:grid-cols-[160px_1fr] sm:gap-8">
               <dt className="text-[15px] font-medium text-ink sm:pt-1.5">{g.name}</dt>
@@ -105,7 +105,7 @@ export function About() {
       </div>
 
       {/* Certifications */}
-      <div className="mt-16 md:mt-24 grid gap-10 lg:grid-cols-12 lg:gap-16" aria-labelledby="cert-title">
+      <div className="mt-20 md:mt-32 grid gap-10 lg:grid-cols-12 lg:gap-16" aria-labelledby="cert-title">
         <div className="lg:col-span-4">
           <Sub id="cert-title">Certifications and awards</Sub>
           <p className="mt-4 max-w-[34ch] text-muted">A data science award, and online courses from Pearson (via Coursera) and Cisco Networking Academy.</p>
@@ -113,7 +113,7 @@ export function About() {
         <ul className="divide-y divide-line border-y border-line lg:col-span-8">
           {certs.map(c => (
             <li key={c.title}>
-              <a href={c.url ?? (c.file ? `${import.meta.env.BASE_URL}${c.file}` : undefined)} target="_blank" rel="noopener" className="group flex items-center justify-between gap-6 py-4">
+              <a href={c.url ?? (c.file ? `${import.meta.env.BASE_URL}${c.file}` : undefined)} target="_blank" rel="noopener" className="group flex items-center justify-between gap-6 py-5">
                 <span>
                   <span className="block text-[16px] font-medium text-ink transition-colors group-hover:text-accent-text">{c.title}</span>
                   <span className="mt-0.5 block text-[14px] text-muted">{c.issuer.replace(' · DICT-ITU DTC Initiative', '')}</span>
