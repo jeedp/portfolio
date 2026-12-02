@@ -119,9 +119,7 @@ function ProjectSlide({ project, n, total, onOpen, clip }: { project: Project; n
 
 const arrow = 'grid size-11 place-items-center rounded-full border border-line-strong text-ink transition-[background-color,opacity,transform] hover:bg-panel active:scale-95 disabled:pointer-events-none disabled:opacity-30'
 
-/** The projects as a carousel: one per slide, moved by arrows, dots, swipe, trackpad or the arrow keys. */
-/** Short names for the project tabs under the carousel. */
-const tabName: Record<string, string> = { wayfinding: 'Campus Wayfinding', jeepney: 'Flood Rerouting', parking: 'Parking Gate', trainsmart: 'TrainSMART' }
+/** The projects as a carousel: one per slide, moved by tabs, arrows, swipe, trackpad or the arrow keys. */
 
 export function Work() {
   const track = useRef<HTMLDivElement>(null)
@@ -159,7 +157,7 @@ export function Work() {
     const row = tabs.current
     const tab = row?.children[active] as HTMLElement | undefined
     if (!row || !tab || row.scrollWidth <= row.clientWidth) return
-    row.scrollTo({ left: tab.offsetLeft - row.offsetLeft - 16, behavior: 'smooth' })
+    row.scrollTo({ left: tab.offsetLeft - row.offsetLeft, behavior: 'smooth' })
   }, [active])
 
   const go = (i: number) => {
@@ -171,10 +169,27 @@ export function Work() {
 
   return (
     <section aria-labelledby="work" className="py-20 md:py-28">
-      <div className="flex flex-wrap items-end justify-between gap-x-8">
-        <SectionTitle id="work" title="Selected Work" subtitle="Four projects I’ve built, alone and in teams." />
-        <div className="mb-12 flex items-center gap-5 md:mb-16">
-          <p className="tabular text-[14px] text-muted" aria-live="polite">
+      <SectionTitle id="work" title="Selected Work" subtitle="Four projects I’ve built, alone and in teams." />
+
+      {/* The project names on the left and the counter and arrows on the right, on one row above the slides. */}
+      <div className="-mt-4 mb-8 flex items-center justify-between gap-4 md:-mt-6">
+        <div ref={tabs} className="flex min-w-0 flex-1 gap-x-6 overflow-x-auto pr-6 [mask-image:linear-gradient(to_right,black_80%,transparent)] [scrollbar-width:none] sm:pr-0 sm:[mask-image:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="Choose a project">
+          {projects.map((p, i) => (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => go(i)}
+              aria-label={`${p.title}${i === active ? ' (showing)' : ''}`}
+              aria-current={i === active}
+              className={`group flex shrink-0 flex-col items-start gap-2 whitespace-nowrap py-1 text-[14px] font-medium transition-colors ${i === active ? 'text-ink' : 'text-muted hover:text-ink'}`}
+            >
+              {p.short}
+              <span aria-hidden="true" className={`block h-[3px] rounded-full transition-[width,background-color] duration-300 ${i === active ? 'w-10 bg-accent' : 'w-5 bg-line-strong group-hover:bg-muted'}`} />
+            </button>
+          ))}
+        </div>
+        <div className="flex shrink-0 items-center gap-4">
+          <p className="tabular hidden text-[14px] text-muted sm:block" aria-live="polite">
             <span className="text-ink">{String(active + 1).padStart(2, '0')}</span> / {String(total).padStart(2, '0')}
           </p>
           <div className="flex gap-2">
@@ -182,23 +197,6 @@ export function Work() {
             <button type="button" onClick={() => go(active + 1)} disabled={active === total - 1} aria-label="Next project" className={arrow}><ArrowRight className="size-4" /></button>
           </div>
         </div>
-      </div>
-
-      {/* The project names, above the slides so all four are visible before scrolling. */}
-      <div ref={tabs} className="-mx-4 -mt-4 mb-8 flex gap-x-6 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-y-2 sm:px-0 md:-mt-6 [&::-webkit-scrollbar]:hidden" role="group" aria-label="Choose a project">
-        {projects.map((p, i) => (
-          <button
-            key={p.id}
-            type="button"
-            onClick={() => go(i)}
-            aria-label={`${p.title}${i === active ? ' (showing)' : ''}`}
-            aria-current={i === active}
-            className={`group flex shrink-0 flex-col items-start gap-2 whitespace-nowrap py-1 text-[14px] font-medium transition-colors ${i === active ? 'text-ink' : 'text-muted hover:text-ink'}`}
-          >
-            {tabName[p.id] ?? p.title}
-            <span aria-hidden="true" className={`block h-[3px] rounded-full transition-[width,background-color] duration-300 ${i === active ? 'w-10 bg-accent' : 'w-5 bg-line-strong group-hover:bg-muted'}`} />
-          </button>
-        ))}
       </div>
 
       <Reveal>

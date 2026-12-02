@@ -71,6 +71,8 @@ export const skills: SkillGroup[] = [
 export type Project = {
   id: string
   title: string
+  // Short name for the project tabs and the hero tiles.
+  short: string
   kind: string
   category: 'Desktop' | 'IoT' | 'Web' | 'Data'
   status?: string
@@ -101,6 +103,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'wayfinding',
+    short: 'Campus Wayfinding',
     title: 'SLSU Campus Wayfinding System',
     kind: 'Undergraduate thesis',
     category: 'Web',
@@ -124,6 +127,7 @@ export const projects: Project[] = [
   },
   {
     id: 'jeepney',
+    short: 'Flood Rerouting',
     title: 'Flood-Aware Jeepney Rerouting',
     kind: 'Data science challenge',
     category: 'Data',
@@ -153,6 +157,7 @@ export const projects: Project[] = [
   },
   {
     id: 'parking',
+    short: 'Parking Gate',
     title: 'Smart Parking Gate System',
     kind: 'IoT system',
     category: 'IoT',
@@ -173,6 +178,7 @@ export const projects: Project[] = [
   },
   {
     id: 'trainsmart',
+    short: 'TrainSMART',
     title: 'TrainSMART',
     kind: 'Desktop application',
     category: 'Desktop',
