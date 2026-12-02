@@ -6,7 +6,7 @@ export function BrandIcon({ name, className = 'size-5' }: { name: string; classN
   if (!b) return null
   if (!b.path) {
     return (
-      <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-[5px] font-mono text-[9px] font-semibold leading-none text-white ${className}`} style={{ background: b.hex }}>
+      <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-[5px] text-[9px] font-bold leading-none text-white ${className}`} style={{ background: b.hex }}>
         {b.letters}
       </span>
     )

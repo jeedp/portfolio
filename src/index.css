@@ -8,7 +8,7 @@
 */
 @theme {
   --font-sans: "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Roboto Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
 
   --color-page: var(--page);
   --color-sheet: var(--sheet);

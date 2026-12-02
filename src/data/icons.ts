@@ -44,7 +44,7 @@ export const brands: Record<string, Brand> = {
   'Visual Studio': { title: 'Visual Studio', hex: '#865fc5', letters: 'VS' },
   'Arduino IDE': { ...si(siArduino), title: 'Arduino IDE' },
   'Claude': si(siClaude),
-  'ChatGPT': { title: 'ChatGPT', hex: '#10a37f', letters: 'GPT' },
+  'ChatGPT': { title: 'ChatGPT', hex: '#10a37f', letters: 'G' },
   'PlatformIO': si(siPlatformio),
   '.NET Framework': si(siDotnet),
   'Windows Forms': { ...si(siDotnet), title: 'Windows Forms' },
