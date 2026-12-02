@@ -22,8 +22,8 @@ export const profile = {
 export const about = {
   paragraphs: [
     "I'm a Computer Engineering student at Southern Leyte State University. I like figuring out how things work, and I learn best by building something with what I've studied.",
-    "My projects range from a Windows desktop app to the ESP32 firmware of a parking gate. For my thesis, a campus map kiosk that runs on a Raspberry Pi, the floor drawings were 14 MB each, too heavy for the Pi, so I cut them to under 3 MB per floor.",
-    "I don't mind working outside what I already know. In 2024 my team entered the Philippine Junior Data Science Challenge. I built the flood prediction model and sped up the rerouting simulation, and we placed in the Top 10.",
+    "Most of my projects mix hardware and software: firmware for an ESP32 parking gate, a campus kiosk that runs on a Raspberry Pi, and a desktop app in C#. Moving between them has taught me to think about the whole system as well as the details.",
+    "I'm fine with problems I haven't seen before. If a project needs a tool I don't know yet, I learn it.",
     "Right now I'm going deeper into software engineering, machine learning and data engineering.",
   ],
 }
