@@ -125,6 +125,7 @@ const tabName: Record<string, string> = { wayfinding: 'Campus Wayfinding', jeepn
 
 export function Work() {
   const track = useRef<HTMLDivElement>(null)
+  const tabs = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
   const [height, setHeight] = useState<number | undefined>(undefined)
   const [open, setOpen] = useState<number | null>(null)
@@ -153,6 +154,14 @@ export function Work() {
     return () => ro.disconnect()
   }, [active])
 
+  // On phones the tab row scrolls sideways; keep the current project's tab in view.
+  useEffect(() => {
+    const row = tabs.current
+    const tab = row?.children[active] as HTMLElement | undefined
+    if (!row || !tab || row.scrollWidth <= row.clientWidth) return
+    row.scrollTo({ left: tab.offsetLeft - row.offsetLeft - 16, behavior: 'smooth' })
+  }, [active])
+
   const go = (i: number) => {
     const el = track.current
     if (!el) return
@@ -175,6 +184,23 @@ export function Work() {
         </div>
       </div>
 
+      {/* The project names, above the slides so all four are visible before scrolling. */}
+      <div ref={tabs} className="-mx-4 -mt-4 mb-8 flex gap-x-6 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-y-2 sm:px-0 md:-mt-6 [&::-webkit-scrollbar]:hidden" role="group" aria-label="Choose a project">
+        {projects.map((p, i) => (
+          <button
+            key={p.id}
+            type="button"
+            onClick={() => go(i)}
+            aria-label={`${p.title}${i === active ? ' (showing)' : ''}`}
+            aria-current={i === active}
+            className={`group flex shrink-0 flex-col items-start gap-2 whitespace-nowrap py-1 text-[14px] font-medium transition-colors ${i === active ? 'text-ink' : 'text-muted hover:text-ink'}`}
+          >
+            {tabName[p.id] ?? p.title}
+            <span aria-hidden="true" className={`block h-[3px] rounded-full transition-[width,background-color] duration-300 ${i === active ? 'w-10 bg-accent' : 'w-5 bg-line-strong group-hover:bg-muted'}`} />
+          </button>
+        ))}
+      </div>
+
       <Reveal>
         <div
           ref={track}
@@ -192,22 +218,6 @@ export function Work() {
           {projects.map((p, i) => <ProjectSlide key={p.id} project={p} n={i + 1} total={total} onOpen={() => setOpen(i)} clip={i === active ? undefined : height} />)}
         </div>
       </Reveal>
-
-      <div className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2" role="group" aria-label="Choose a project">
-        {projects.map((p, i) => (
-          <button
-            key={p.id}
-            type="button"
-            onClick={() => go(i)}
-            aria-label={`${p.title}${i === active ? ' (showing)' : ''}`}
-            aria-current={i === active}
-            className={`group flex flex-col items-center gap-2 py-1 text-[14px] font-medium transition-colors ${i === active ? 'text-ink' : 'text-muted hover:text-ink'}`}
-          >
-            {tabName[p.id] ?? p.title}
-            <span aria-hidden="true" className={`block h-[3px] rounded-full transition-[width,background-color] duration-300 ${i === active ? 'w-10 bg-accent' : 'w-5 bg-line-strong group-hover:bg-muted'}`} />
-          </button>
-        ))}
-      </div>
 
       {open !== null && <CaseStudy project={projects[open]} onClose={close} />}
     </section>
