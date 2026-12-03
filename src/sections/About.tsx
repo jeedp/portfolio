@@ -1,5 +1,5 @@
-import { ArrowUpRight } from 'lucide-react'
-import { about, certificates, education, profile, scholarship, seniorHigh, skills, timeline } from '../data/profile'
+import { ArrowUpRight, ChevronDown } from 'lucide-react'
+import { about, certificates, type Certificate, education, profile, scholarship, seniorHigh, skills, timeline } from '../data/profile'
 import { SectionTitle } from '../components/Chrome'
 import { BrandIcon } from '../components/BrandIcon'
 import { Reveal } from '../components/Reveal'
@@ -10,10 +10,29 @@ function Sub({ children, id }: { children: string; id: string }) {
   )
 }
 
+const isCisco = (c: Certificate) => c.issuer.startsWith('Cisco')
+
+/** One certificate: title and issuer, with its date; opens the certificate or its verification page. */
+function CertRow({ c, small = false }: { c: Certificate; small?: boolean }) {
+  return (
+    <a href={c.url ?? (c.file ? `${import.meta.env.BASE_URL}${c.file}` : undefined)} target="_blank" rel="noopener" className={`group flex items-center justify-between gap-6 ${small ? 'py-3' : 'py-5'}`}>
+      <span>
+        <span className={`block font-medium text-ink transition-colors group-hover:text-accent-text ${small ? 'text-[15px]' : 'text-[16px]'}`}>{c.title}</span>
+        {!small && <span className="mt-0.5 block text-[14px] text-muted">{c.issuer.replace(' · DICT-ITU DTC Initiative', '')}</span>}
+      </span>
+      <span className="flex shrink-0 items-center gap-3 text-[14px] text-muted">
+        <span className="tabular">{c.date}</span>
+        <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+      </span>
+    </a>
+  )
+}
+
 export function About() {
   const experience = timeline.filter(t => !t.placeholder && t.type !== 'education')
   const degree = timeline.find(t => t.type === 'education')
   const certs = certificates.filter(c => !c.placeholder)
+  const cisco = certs.filter(isCisco)
   return (
     <section aria-labelledby="about" className="py-20 md:py-28">
       <SectionTitle id="about" title="About Me" subtitle="My background and experience." />
@@ -120,20 +139,25 @@ export function About() {
           <p className="mt-4 max-w-[34ch] text-muted">A data science award, and online courses from Pearson (via Coursera) and Cisco Networking Academy.</p>
         </div>
         <ul className="divide-y divide-line border-y border-line lg:col-span-8">
-          {certs.map(c => (
-            <li key={c.title}>
-              <a href={c.url ?? (c.file ? `${import.meta.env.BASE_URL}${c.file}` : undefined)} target="_blank" rel="noopener" className="group flex items-center justify-between gap-6 py-5">
+          {certs.filter(c => !isCisco(c)).map(c => <li key={c.title}><CertRow c={c} /></li>)}
+          {/* The five Cisco courses as one row that opens to list them. */}
+          <li>
+            <details className="group/cisco">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
                 <span>
-                  <span className="block text-[16px] font-medium text-ink transition-colors group-hover:text-accent-text">{c.title}</span>
-                  <span className="mt-0.5 block text-[14px] text-muted">{c.issuer.replace(' · DICT-ITU DTC Initiative', '')}</span>
+                  <span className="block text-[16px] font-medium text-ink">{cisco.length} online courses</span>
+                  <span className="mt-0.5 block text-[14px] text-muted">Cisco Networking Academy</span>
                 </span>
                 <span className="flex shrink-0 items-center gap-3 text-[14px] text-muted">
-                  <span className="tabular">{c.date}</span>
-                  <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                  <span className="tabular">{cisco[0]?.date.split(' ')[0]} – {cisco.at(-1)?.date}</span>
+                  <ChevronDown className="size-4 transition-transform group-open/cisco:rotate-180" aria-hidden="true" />
                 </span>
-              </a>
-            </li>
-          ))}
+              </summary>
+              <ul className="mb-4 divide-y divide-line border-l-2 border-line pl-5">
+                {cisco.map(c => <li key={c.title}><CertRow c={c} small /></li>)}
+              </ul>
+            </details>
+          </li>
         </ul>
       </div>
     </section>
