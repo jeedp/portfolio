@@ -204,8 +204,7 @@ export function Hero() {
 
         <In at={0.8} ready={ready}>
           <p className="mt-7 max-w-[46ch] text-[17px] leading-relaxed">
-            I build software for the web, IoT devices and the desktop. I’ve interned as a web developer and I’m now
-            working on my undergraduate thesis.
+            I build software for the web, IoT devices and the desktop.
           </p>
         </In>
 
