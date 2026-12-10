@@ -22,7 +22,7 @@ export const profile = {
 export const about = {
   paragraphs: [
     "I'm a Computer Engineering student at Southern Leyte State University. I like figuring out how things work, and I learn best by building something with what I've studied.",
-    "I've built desktop and web software, and I've worked with microcontrollers and IoT devices. Working on both the code and the hardware it runs on has made me pay attention to how all the parts fit together.",
+    "I've built desktop and web software, and I've worked with microcontrollers and IoT devices.",
     "I'm fine with problems I haven't seen before. If a project needs a tool I don't know yet, I learn it.",
     "Right now I'm going deeper into software engineering, machine learning and data engineering.",
   ],
