@@ -252,6 +252,8 @@ export type Certificate = {
 
 export const certificates: Certificate[] = [
   { title: 'Top 10, 2024 Philippine Junior Data Science Challenge', issuer: 'UP Data Science Society, Team Bangan', date: 'Nov 2024', category: 'Achievement', file: 'certificates/pjdsc-2024-top-10.jpg' },
+  // A Coursera Professional Certificate by Google: 8 courses (AI Fundamentals through AI for App Deployment).
+  { title: 'Google AI Professional Certificate', issuer: 'Google, via Coursera (8 courses)', date: 'Dec 2026', category: 'Online course', file: 'certificates/google-ai-professional-certificate.pdf', url: 'https://coursera.org/verify/professional-cert/D0QQATYBK2TM' },
   // A Coursera specialization by Pearson that prepares for the CompTIA CySA+ exam. NOT the CompTIA certification itself.
   { title: 'CompTIA Cybersecurity Analyst (CySA+) CS0-003 Specialization', issuer: 'Pearson, via Coursera (5 courses)', date: 'Nov 2026', category: 'Online course', file: 'certificates/comptia-cysa-specialization.pdf', url: 'https://coursera.org/verify/specialization/WFXZ3J49HRBP' },
   { title: 'Introduction to Cybersecurity', issuer: 'Cisco Networking Academy · DICT-ITU DTC Initiative', date: 'May 2026', category: 'Online course', file: 'certificates/introduction-to-cybersecurity.pdf', image: 'certificates/introduction-to-cybersecurity.jpg' },
