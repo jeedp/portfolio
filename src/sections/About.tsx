@@ -113,16 +113,16 @@ export function About() {
           <Sub id="tools-title">Toolkit</Sub>
           <p className="mt-4 max-w-[34ch] text-muted">What I’ve used in coursework, projects and my internship.</p>
         </div>
-        {/* A spec sheet: each category beside a grid of its tools, separated by hairlines. */}
+        {/* Compact: each category beside one wrapped line of its tools, separated by hairlines. */}
         <dl className="border-t border-line lg:col-span-8">
           {skills.map(g => (
-            <div key={g.name} className="grid gap-3 border-b border-line py-5 sm:grid-cols-[160px_1fr] sm:gap-8">
-              <dt className="text-[15px] font-medium text-ink sm:pt-2">{g.name}</dt>
+            <div key={g.name} className="grid gap-2 border-b border-line py-3.5 sm:grid-cols-[160px_1fr] sm:gap-8">
+              <dt className="text-[15px] font-medium text-ink">{g.name}</dt>
               <dd>
-                <ul className="grid grid-cols-2 gap-x-6 md:grid-cols-3">
+                <ul className="flex flex-wrap gap-x-5 gap-y-1.5">
                   {g.items.map(t => (
-                    <li key={t} className="flex items-center gap-2.5 py-2 text-[15px] text-ink">
-                      <BrandIcon name={t} className="size-[18px]" />{t}
+                    <li key={t} className="flex items-center gap-2 text-[15px] text-ink">
+                      <BrandIcon name={t} className="size-4" />{t}
                     </li>
                   ))}
                 </ul>
