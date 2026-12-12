@@ -85,8 +85,8 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
   ])}
 
   <h2>Projects</h2>
-  ${job('SLSU Campus Wayfinding System', 'Undergraduate thesis · JavaScript, Node.js, Express, SQLite, Raspberry Pi', '2026 – present', [
-    'Building an offline touchscreen kiosk, with one teammate, that guides visitors around campus.',
+  ${job('SLSU Campus Wayfinding System', 'Undergraduate thesis · JavaScript, Node.js, Express, SQLite, Raspberry Pi', '2026', [
+    'Built an offline touchscreen kiosk with one teammate that guides visitors around campus, and passed the final defense in December 2026.',
     'Cut floor-plan files from 14 MB to under 3 MB each to keep the map smooth on a Raspberry Pi 4.',
     'Built a QR code hand-off that continues the route on a visitor’s phone with live GPS.',
   ])}

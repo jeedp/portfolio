@@ -106,7 +106,7 @@ export const projects: Project[] = [
     title: 'SLSU Campus Wayfinding System',
     kind: 'Undergraduate thesis',
     category: 'Web',
-    status: 'In development',
+    status: 'Passed final defense',
     year: '2026',
     summary: 'An offline touchscreen kiosk that helps students, visitors and staff find buildings, offices and facilities on the SLSU main campus, with a 2D vector map, floor plans and walking directions.',
     problem: 'First-time students and visitors struggle to find buildings, offices and facilities on the main campus.',
@@ -119,7 +119,7 @@ export const projects: Project[] = [
     result: { value: '14 → 3 MB', label: 'per floor drawing, so the map runs smoothly on a Raspberry Pi 4' },
     tech: ['JavaScript', 'Node.js', 'Express', 'SQLite', 'Raspberry Pi'],
     repo: 'https://github.com/cymrcsm/slsu-map-navigation',
-    availability: 'Thesis with a team of two, still in development. The code is in a team repository on GitHub.',
+    availability: 'Thesis with a team of two. We passed our final defense in December 2026 and are planning the kiosk’s permanent installation on campus. The code is in a team repository on GitHub.',
     shots: [{ src: 'projects/wayfinding-kiosk.webp', alt: 'The SLSU campus kiosk: search and quick-find on the left, the campus vector map with floor switcher in the center, and the building directory on the right' }],
     shotLayout: 'wide',
     video: 'projects/wayfinding-demo.mp4',
@@ -211,11 +211,11 @@ export type TimelineItem = {
 
 export const timeline: TimelineItem[] = [
   {
-    period: '2026 – present',
+    period: '2026',
     title: 'Thesis: SLSU Campus Wayfinding System',
     org: 'Southern Leyte State University',
     type: 'academic',
-    description: 'Building an offline campus navigation kiosk on a Raspberry Pi with a two-person team.',
+    description: 'Built an offline campus navigation kiosk on a Raspberry Pi with a two-person team, and passed the final defense in December 2026.',
     tech: ['Node.js', 'SQLite', 'Raspberry Pi'],
   },
   {
