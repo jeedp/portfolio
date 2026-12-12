@@ -211,7 +211,7 @@ export type TimelineItem = {
 
 export const timeline: TimelineItem[] = [
   {
-    period: '2026',
+    period: 'Aug – Dec 2026',
     title: 'Thesis: SLSU Campus Wayfinding System',
     org: 'Southern Leyte State University',
     type: 'academic',
