@@ -143,7 +143,7 @@ export function Work() {
 
       <div className="grid gap-16 lg:grid-cols-12 lg:gap-12">
         <nav aria-label="Projects" className="hidden lg:col-span-3 lg:block">
-          <ol className="sticky top-12 border-t border-line">
+          <ol className="sticky top-28 border-t border-line">
             {projects.map((p, i) => (
               <li key={p.id} className="border-b border-line">
                 <a href={`#${p.id}`} aria-current={i === active ? 'true' : undefined} className="group flex gap-4 py-4">

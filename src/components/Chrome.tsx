@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Briefcase, FileText, Mail, Milestone, Moon, Sun, User } from 'lucide-react'
 import { profile } from '../data/profile'
 import { GitHubIcon, LinkedInIcon } from './SocialIcons'
@@ -26,9 +27,17 @@ export function SectionTitle({ id, title, subtitle }: { id: string; title: strin
 
 const navIcons = { work: Briefcase, about: User, experience: Milestone, contact: Mail }
 
+/** The top bar: it stays pinned while the page scrolls, with a hairline under it once the page has moved. */
 export function Header({ theme, onToggleTheme }: { theme: 'light' | 'dark'; onToggleTheme: () => void }) {
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
   return (
-    <header className="flex items-center justify-between gap-4 px-5 pt-6 sm:px-8 md:px-12 md:pt-8 xl:px-8">
+    <header className={`sticky top-0 z-30 flex items-center justify-between gap-4 bg-sheet px-5 pb-3 pt-4 transition-shadow duration-300 sm:rounded-t-[8px] sm:px-8 md:px-12 md:pb-4 md:pt-6 xl:px-8 ${scrolled ? 'shadow-[0_1px_0_var(--line)]' : ''}`}>
       <div className="flex items-center gap-6 md:gap-12">
         <Logo />
         <a href={`mailto:${profile.email}`} className="hidden items-center gap-2 text-[14px] font-medium text-body transition-colors hover:text-ink lg:inline-flex">
