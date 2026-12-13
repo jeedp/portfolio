@@ -85,21 +85,21 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
   ])}
 
   <h2>Projects</h2>
-  ${job('SLSU Campus Wayfinding System', 'Undergraduate thesis · JavaScript, Node.js, Express, SQLite, Raspberry Pi', '', [
+  ${job('SLSU Campus Wayfinding System', 'Undergraduate thesis · JavaScript, Node.js, Express, SQLite, Raspberry Pi', '2026', [
     'Built an offline touchscreen kiosk with one teammate that guides visitors around campus.',
     'Cut floor-plan files from 14 MB to under 3 MB each to keep the map smooth on a Raspberry Pi 4.',
     'Built a QR code hand-off that continues the route on a visitor’s phone with live GPS.',
   ])}
-  ${job('Flood-Aware Jeepney Rerouting', 'Data science challenge, Team Bangan · Python, scikit-learn, pandas, NetworkX', '', [
+  ${job('Flood-Aware Jeepney Rerouting', 'Data science challenge, Team Bangan · Python, scikit-learn, pandas, NetworkX', '2024', [
     'Built the Random Forest flood prediction model on UMAP features, validated with 10-fold cross-validation.',
     'Optimized and parallelized the Monte Carlo simulation and graph search used to reroute jeepneys.',
   ])}
-  ${job('Smart Parking Gate System', 'Team project, hardware built by teammates · C++, ESP32, FreeRTOS, Firebase, JavaScript', '', [
+  ${job('Smart Parking Gate System', 'Team project, hardware built by teammates · C++, ESP32, FreeRTOS, Firebase, JavaScript', '2026', [
     'Wrote the ESP32 firmware for RFID entry, the two servo gates and the free-space count.',
     'Ran gate control and Firebase sync as separate FreeRTOS tasks on the two cores.',
     'Built the web dashboard with Bluetooth LE gate control, and unit-tested the gate and RFID logic.',
   ])}
-  ${job('TrainSMART', 'Solo project · C#, Windows Forms, SQL Server', '', [
+  ${job('TrainSMART', 'Solo project · C#, Windows Forms, SQL Server', '2025', [
     'Built a Windows desktop app for planning workouts, logging sets and tracking body measurements.',
     'Designed a nine-table SQL Server database and added user accounts with hashed passwords.',
   ])}
