@@ -27,17 +27,34 @@ export function SectionTitle({ id, title, subtitle }: { id: string; title: strin
 
 const navIcons = { work: Briefcase, about: User, experience: Milestone, contact: Mail }
 
-/** The top bar: it stays pinned while the page scrolls, with a hairline under it once the page has moved. */
+const sections = ['work', 'about', 'experience', 'contact'] as const
+
+/**
+ * The top bar. It stays pinned while the page scrolls: once the page has moved it slims down and gets a hairline,
+ * and the link for the section being read turns dark with a short accent rule under it.
+ */
 export function Header({ theme, onToggleTheme }: { theme: 'light' | 'dark'; onToggleTheme: () => void }) {
   const [scrolled, setScrolled] = useState(false)
+  const [current, setCurrent] = useState<string | null>(null)
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 8)
+    const update = () => {
+      setScrolled(window.scrollY > 8)
+      // The section whose heading has passed just under the bar; the last one once the page bottom is reached.
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+      let found: string | null = null
+      for (const id of sections) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= 160) found = id
+      }
+      setCurrent(atBottom ? 'contact' : found)
+    }
     update()
     window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
+    window.addEventListener('resize', update)
+    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update) }
   }, [])
   return (
-    <header className={`sticky top-0 z-30 flex items-center justify-between gap-4 bg-sheet px-5 pb-3 pt-4 transition-shadow duration-300 sm:rounded-t-[8px] sm:px-8 md:px-12 md:pb-4 md:pt-6 xl:px-8 ${scrolled ? 'shadow-[0_1px_0_var(--line)]' : ''}`}>
+    <header className={`sticky top-0 z-30 flex items-center justify-between gap-4 bg-sheet px-5 transition-[padding,box-shadow] duration-300 sm:rounded-t-[8px] sm:px-8 md:px-12 xl:px-8 ${scrolled ? 'py-2.5 shadow-[0_1px_0_var(--line)] md:py-3' : 'pb-3 pt-4 md:pb-4 md:pt-6'}`}>
       <div className="flex items-center gap-6 md:gap-12">
         <Logo />
         <a href={`mailto:${profile.email}`} className="hidden items-center gap-2 text-[14px] font-medium text-body transition-colors hover:text-ink lg:inline-flex">
@@ -54,11 +71,13 @@ export function Header({ theme, onToggleTheme }: { theme: 'light' | 'dark'; onTo
       </div>
       <nav aria-label="Main">
         <ul className="flex items-center gap-1 sm:gap-2">
-          {(['work', 'about', 'experience', 'contact'] as const).map(id => {
+          {sections.map(id => {
             const Icon = navIcons[id]
+            const on = current === id
             return (
               <li key={id}>
-                <a href={`#${id}`} className="inline-flex h-10 items-center gap-2 rounded-full px-3 text-[15px] text-body transition-colors hover:bg-panel hover:text-ink">
+                <a href={`#${id}`} aria-current={on ? 'location' : undefined} className={`relative inline-flex h-10 items-center gap-2 rounded-full px-3 text-[15px] transition-colors hover:bg-panel hover:text-ink ${on ? 'text-ink' : 'text-body'}`}>
+                  <span aria-hidden="true" className={`absolute bottom-0.5 left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-accent transition-[width,opacity] duration-300 ${on ? 'w-4 opacity-100' : 'w-0 opacity-0'}`} />
                   <Icon className="size-4" aria-hidden="true" />
                   <span className="hidden capitalize lg:inline">{id}</span>
                   <span className="sr-only lg:hidden">{id}</span>
