@@ -215,7 +215,7 @@ export const timeline: TimelineItem[] = [
     title: 'Thesis: SLSU Campus Wayfinding System',
     org: 'Southern Leyte State University',
     type: 'academic',
-    description: 'Built an offline campus navigation kiosk on a Raspberry Pi with a two-person team, and passed the final defense in December 2026.',
+    description: 'Built an offline campus navigation kiosk on a Raspberry Pi with a two-person team.',
     tech: ['Node.js', 'SQLite', 'Raspberry Pi'],
   },
   {
