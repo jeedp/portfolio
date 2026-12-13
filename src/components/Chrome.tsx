@@ -54,7 +54,11 @@ export function Header({ theme, onToggleTheme }: { theme: 'light' | 'dark'; onTo
     return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update) }
   }, [])
   return (
-    <header className={`sticky top-0 z-30 flex items-center justify-between gap-4 bg-sheet px-5 transition-[padding,box-shadow] duration-300 sm:rounded-t-[8px] sm:px-8 md:px-12 xl:px-8 ${scrolled ? 'py-2.5 shadow-[0_1px_0_var(--line)] md:py-3' : 'pb-3 pt-4 md:pb-4 md:pt-6'}`}>
+    // At the top it blends into the card; once the page moves it floats: inset, frosted, with a soft shadow.
+    <header className={`sticky top-0 z-30 transition-[padding] duration-300 ${scrolled ? 'px-2 pt-2 sm:px-4 sm:pt-3' : 'px-0 pt-0'}`}>
+      <div className={`flex items-center justify-between gap-4 border transition-[padding,background-color,border-color,box-shadow,border-radius] duration-300 ${scrolled
+        ? 'rounded-[12px] border-line bg-sheet/80 px-3 py-1.5 shadow-[0_12px_32px_-16px_rgb(0_0_0/0.35)] backdrop-blur-xl backdrop-saturate-150 sm:px-4 md:py-2'
+        : 'border-transparent bg-sheet px-5 pb-3 pt-4 sm:rounded-t-[8px] sm:px-8 md:px-12 md:pb-4 md:pt-6 xl:px-8'}`}>
       <div className="flex items-center gap-6 md:gap-12">
         <Logo />
         <a href={`mailto:${profile.email}`} className="hidden items-center gap-2 text-[14px] font-medium text-body transition-colors hover:text-ink lg:inline-flex">
@@ -64,7 +68,7 @@ export function Header({ theme, onToggleTheme }: { theme: 'light' | 'dark'; onTo
           type="button"
           onClick={onToggleTheme}
           aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-          className="grid size-9 place-items-center rounded-full text-body transition-[background-color,color,transform] hover:bg-panel hover:text-ink active:scale-95"
+          className="grid size-9 place-items-center rounded-[8px] text-body transition-[background-color,color,transform] hover:bg-panel hover:text-ink active:scale-95"
         >
           {theme === 'dark' ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
         </button>
@@ -76,7 +80,7 @@ export function Header({ theme, onToggleTheme }: { theme: 'light' | 'dark'; onTo
             const on = current === id
             return (
               <li key={id}>
-                <a href={`#${id}`} aria-current={on ? 'location' : undefined} className={`relative inline-flex h-10 items-center gap-2 rounded-full px-3 text-[15px] transition-colors hover:bg-panel hover:text-ink ${on ? 'text-ink' : 'text-body'}`}>
+                <a href={`#${id}`} aria-current={on ? 'location' : undefined} className={`relative inline-flex h-10 items-center gap-2 rounded-[8px] px-3 text-[15px] transition-colors hover:bg-panel hover:text-ink ${on ? 'text-ink' : 'text-body'}`}>
                   <span aria-hidden="true" className={`absolute bottom-0.5 left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-accent transition-[width,opacity] duration-300 ${on ? 'w-4 opacity-100' : 'w-0 opacity-0'}`} />
                   <Icon className="size-4" aria-hidden="true" />
                   <span className="hidden capitalize lg:inline">{id}</span>
@@ -86,7 +90,7 @@ export function Header({ theme, onToggleTheme }: { theme: 'light' | 'dark'; onTo
             )
           })}
           <li>
-            <a href={resumeHref} target="_blank" rel="noopener" className="inline-flex h-10 items-center gap-2 rounded-full px-3 text-[15px] text-body transition-colors hover:bg-panel hover:text-ink">
+            <a href={resumeHref} target="_blank" rel="noopener" className="inline-flex h-10 items-center gap-2 rounded-[8px] px-3 text-[15px] text-body transition-colors hover:bg-panel hover:text-ink">
               <FileText className="size-4" aria-hidden="true" />
               <span className="hidden lg:inline">Résumé</span>
               <span className="sr-only lg:hidden">Résumé</span>
@@ -94,6 +98,7 @@ export function Header({ theme, onToggleTheme }: { theme: 'light' | 'dark'; onTo
           </li>
         </ul>
       </nav>
+      </div>
     </header>
   )
 }
