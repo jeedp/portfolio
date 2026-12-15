@@ -49,8 +49,11 @@ const job = (title, org, dates, items) => `
 
 const certs = certificates.filter(c => !c.placeholder)
 // One line on the résumé: the courses closest to software and embedded work (the site lists them all).
-const resumeCourses = ['Data Structure and Algorithms', 'Object Oriented Programming', 'Software Design', 'Operating Systems']
+const resumeCourses = ['Data Structure and Algorithms', 'Object Oriented Programming', 'Software Design', 'Operating Systems', 'Computer Network and Security']
   .filter(c => education.coursework.includes(c))
+
+// Only the Cisco courses closest to engineering work go on the résumé; the site lists all of them.
+const resumeCisco = ['Introduction to Cybersecurity', 'Hardware and Upgrade Support']
 
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(profile.name)} Résumé</title>
 <style>
@@ -91,28 +94,29 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 
   <h2>Experience</h2>
   ${job('Web Developer Intern, Project LODI', 'DOST Central Office, Planning and Evaluation Service, Information Technology Division · Remote', 'Jul – Sep 2026', [
-    'Fixed and documented bugs in an internal web application.',
+    'Fixed and documented bugs in an internal web application as part of a remote development team.',
     'Traced each issue through the front end, back end and database before fixing it.',
+    'Worked in Git branches and submitted each fix as a <b>pull request</b>, reviewed before merging.',
   ])}
 
   <h2>Projects</h2>
   ${job('SLSU Campus Wayfinding System', 'Undergraduate thesis · JavaScript, Node.js, Express, SQLite, Raspberry Pi', '2026', [
-    'Built an offline touchscreen kiosk with one teammate that guides visitors around campus.',
-    'Cut floor-plan files from 14 MB to under 3 MB each to keep the map smooth on a Raspberry Pi 4.',
+    'Built an <b>offline touchscreen kiosk</b> with one teammate that guides visitors around campus.',
+    'Cut floor-plan files from 14 MB to under 3 MB each to keep the map smooth on a <b>Raspberry Pi 4</b>.',
     'Built a QR code hand-off that continues the route on a visitor’s phone with live GPS.',
   ])}
   ${job('Flood-Aware Jeepney Rerouting', 'Data science challenge, Team Bangan · Python, scikit-learn, pandas, NetworkX', '2024', [
-    'Built the Random Forest flood prediction model on UMAP features, validated with 10-fold cross-validation.',
+    'Built the <b>Random Forest</b> flood prediction model on UMAP features, validated with <b>10-fold cross-validation</b>.',
     'Optimized and parallelized the Monte Carlo simulation and graph search used to reroute jeepneys.',
   ])}
   ${job('Smart Parking Gate System', 'Team project, hardware built by teammates · C++, ESP32, FreeRTOS, Firebase, JavaScript', '2026', [
-    'Wrote the ESP32 firmware for RFID entry, the two servo gates and the free-space count.',
-    'Ran gate control and Firebase sync as separate FreeRTOS tasks on the two cores.',
+    'Wrote the <b>ESP32 firmware</b> for RFID entry, the two servo gates and the free-space count.',
+    'Ran gate control and Firebase sync as separate <b>FreeRTOS</b> tasks on the two cores.',
     'Built the web dashboard with Bluetooth LE gate control, and unit-tested the gate and RFID logic.',
   ])}
   ${job('TrainSMART', 'Solo project · C#, Windows Forms, SQL Server', '2025', [
-    'Built a Windows desktop app for planning workouts, logging sets and tracking body measurements.',
-    'Designed a nine-table SQL Server database and added user accounts with hashed passwords.',
+    'Built a Windows workout app with a <b>122-exercise</b> library, set logging and body measurement tracking.',
+    'Designed a nine-table <b>SQL Server</b> database and added user accounts with hashed passwords.',
   ])}
 
   <h2>Skills</h2>
@@ -127,7 +131,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
   <h2>Certifications and awards</h2>
   ${certs.filter(c => !c.issuer.startsWith('Cisco')).map(c => `<div class="row certs-top"><p><b>${esc(c.title)}</b>, ${esc(c.issuer)}</p><p class="date">${esc(c.date)}</p></div>`).join('')}
   <p class="org certs-from">Cisco Networking Academy, through the DICT-ITU DTC Initiative</p>
-  <div class="certs">${certs.filter(c => c.issuer.startsWith('Cisco')).map(c => `<div class="row"><p>${esc(c.title)}</p><p class="date">${esc(c.date)}</p></div>`).join('')}</div>
+  <div class="certs">${certs.filter(c => c.issuer.startsWith('Cisco') && resumeCisco.includes(c.title)).map(c => `<div class="row"><p>${esc(c.title)}</p><p class="date">${esc(c.date)}</p></div>`).join('')}</div>
 </body></html>`
 
 const tmp = join(tmpdir(), `jed-resume-${isPrivate ? 'private' : 'public'}.html`)
