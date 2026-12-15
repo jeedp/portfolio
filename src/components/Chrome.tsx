@@ -113,7 +113,7 @@ export function SideRail() {
   return (
     <aside aria-label="Profiles" className="fixed top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-4 xl:flex" style={{ left: 'max(1.25rem, calc((100vw - 1152px) / 2 + 1.5rem))' }}>
       {socials.map(({ href, label, Icon }) => (
-        <a key={label} href={href} aria-label={label} className="grid size-9 place-items-center rounded-full text-muted transition-[color,transform] hover:-translate-y-0.5 hover:text-accent">
+        <a key={label} href={href} target="_blank" rel="noopener" aria-label={label} className="grid size-9 place-items-center rounded-full text-muted transition-[color,transform] hover:-translate-y-0.5 hover:text-accent">
           <Icon className="size-5" />
         </a>
       ))}
@@ -129,7 +129,7 @@ export function SocialLinks({ className = '' }: { className?: string }) {
   return (
     <div className={`flex items-center gap-1 ${className}`}>
       {socials.map(({ href, label, Icon }) => (
-        <a key={label} href={href} aria-label={label} className="grid size-10 place-items-center rounded-full text-body transition-colors hover:bg-panel hover:text-accent">
+        <a key={label} href={href} target="_blank" rel="noopener" aria-label={label} className="grid size-10 place-items-center rounded-full text-body transition-colors hover:bg-panel hover:text-accent">
           <Icon className="size-5" />
         </a>
       ))}

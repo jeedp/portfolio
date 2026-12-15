@@ -99,7 +99,7 @@ function ProjectEntry({ project, onOpen }: { project: Project; onOpen: () => voi
               <Plus className="size-4" aria-hidden="true" /> Case study
             </button>
             {project.repo && (
-              <a href={project.repo} className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-5 text-[15px] font-medium text-ink transition-[background-color,transform] hover:bg-panel active:scale-[.97]">
+              <a href={project.repo} target="_blank" rel="noopener" className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-5 text-[15px] font-medium text-ink transition-[background-color,transform] hover:bg-panel active:scale-[.97]">
                 {project.repo.includes('github.com/jeedp/') ? 'Source on GitHub' : 'Team repository'} <ArrowUpRight className="size-4" aria-hidden="true" />
               </a>
             )}
