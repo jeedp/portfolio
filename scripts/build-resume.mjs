@@ -90,7 +90,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
   ${job(`${esc(seniorHigh.level)}`, `${esc(seniorHigh.school)}, ${esc(seniorHigh.location)} · Graduated with honors`, '2021 – 2023')}
 
   <h2>Experience</h2>
-  ${job('Web Developer Intern, Project LODI', 'DOST Central Office, Planning and Evaluation Service, Information Technology Division', 'Jul – Sep 2026', [
+  ${job('Web Developer Intern, Project LODI', 'DOST Central Office, Planning and Evaluation Service, Information Technology Division · Remote', 'Jul – Sep 2026', [
     'Fixed and documented bugs in an internal web application.',
     'Traced each issue through the front end, back end and database before fixing it.',
   ])}

@@ -224,7 +224,7 @@ export const timeline: TimelineItem[] = [
     type: 'work',
     // Kept general on purpose: the internship is covered by a non-disclosure agreement.
     description:
-      'Interned under DOST’s League of Developers Initiative. Fixed and documented bugs in an internal web application, tracing each issue through the front end, back end and database.',
+      'Interned remotely under DOST’s League of Developers Initiative. Fixed and documented bugs in an internal web application, tracing each issue through the front end, back end and database.',
   },
   {
     period: 'Aug 2023 – May 2027',
