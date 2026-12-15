@@ -2,9 +2,9 @@
 // Plain layout on purpose: black text, no tags or icons, verb-first bullets.
 //
 //   npm run resume            -> public/resume.pdf  (public: no phone number; served by the website)
-//   npm run resume:private    -> private/Jed-Padro-Resume.pdf  (adds the phone number from resume.private.json)
+//   npm run resume:private    -> private/Jed-Padro-Resume.pdf  (adds phone, location and the objective from resume.private.json)
 //
-// Options: --private (include the phone from resume.private.json), --out <file>.
+// Options: --private (phone, location and objective from resume.private.json), --a4 (A4 paper instead of Letter), --out <file>.
 // The internship is covered by a non-disclosure agreement: keep its bullets general.
 // Needs Chrome or Edge; set CHROME_PATH if it is not found.
 import { writeFileSync, existsSync, mkdirSync, readFileSync, statSync } from 'node:fs'
@@ -18,18 +18,26 @@ const isPrivate = args.includes('--private')
 const out = resolve(args.includes('--out') ? args[args.indexOf('--out') + 1] : (isPrivate ? 'private/Jed-Padro-Resume.pdf' : 'public/resume.pdf'))
 
 const { profile, certificates, education, seniorHigh, scholarship } = await import('../src/data/profile.ts')
-const phone = isPrivate && existsSync('resume.private.json') ? JSON.parse(readFileSync('resume.private.json', 'utf8')).phone : null
+const isA4 = args.includes('--a4')
+// A4 is 0.23 in narrower than Letter: its side margins shrink to match, so lines wrap the same on both.
+const paper = isA4 ? { name: 'A4', width: '210mm', height: '297mm', side: '0.5in' } : { name: 'Letter', width: '8.5in', height: '11in', side: '0.6in' }
+const priv = isPrivate && existsSync('resume.private.json') ? JSON.parse(readFileSync('resume.private.json', 'utf8')) : {}
+const { phone, objective } = priv
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 const bare = url => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 
-const contact = [
-  `<a href="mailto:${profile.email}">${esc(profile.email)}</a>`,
-  phone && esc(phone),
+const sep = '<span class="sep">|</span>'
+const links = [
   `<a href="${profile.github}">${esc(bare(profile.github))}</a>`,
   `<a href="${profile.linkedin}">${esc(bare(profile.linkedin))}</a>`,
   `<a href="https://jeedp.github.io/portfolio/">jeedp.github.io/portfolio</a>`,
-].filter(Boolean).join('<span class="sep">|</span>')
+]
+const email = `<a href="mailto:${profile.email}">${esc(profile.email)}</a>`
+// Private copies add location and phone, so the contacts take two lines: how to reach me, then where to look.
+const contact = phone
+  ? `<p class="contact">${[esc(profile.location), esc(phone), email].join(sep)}</p><p class="contact contact-2">${links.join(sep)}</p>`
+  : `<p class="contact">${[email, ...links].join(sep)}</p>`
 
 // title, place, dates, bullets
 const job = (title, org, dates, items) => `
@@ -47,13 +55,15 @@ const resumeCourses = ['Data Structure and Algorithms', 'Object Oriented Program
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(profile.name)} Résumé</title>
 <style>
   ${[400, 600, 700].map(w => `@font-face { font-family: Inter; font-weight: ${w}; font-display: block; src: url(https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/files/inter-latin-${w}-normal.woff2) format("woff2"); }`).join(' ')}
-  @page { size: Letter; margin: 0; }
+  @page { size: ${paper.name}; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { width: 8.5in; height: 11in; padding: 0.42in 0.6in; font: 400 9.4pt/1.38 Inter, Arial, sans-serif; color: #111; }
+  body { width: ${paper.width}; height: ${paper.height}; padding: 0.42in ${paper.side}; font: 400 9.4pt/1.38 Inter, Arial, sans-serif; color: #111; }
   a { color: inherit; text-decoration: none; }
   h1 { font-size: 21pt; font-weight: 700; letter-spacing: -0.01em; text-align: center; }
   .contact { margin-top: 4px; text-align: center; font-size: 8.4pt; white-space: nowrap; color: #333; }
+  .contact-2 { margin-top: 1px; }
   .sep { margin: 0 4px; color: #999; }
+  .objective { margin-top: 6px; text-align: center; font-style: italic; }
   h2 { margin-top: 9px; padding-bottom: 2px; border-bottom: 1px solid #111; font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
   .entry { margin-top: 5px; }
   .row { display: flex; justify-content: space-between; gap: 16px; }
@@ -69,7 +79,8 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
   .certs { margin-top: 3px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; row-gap: 1px; }
 </style></head><body>
   <h1>${esc(profile.name)}</h1>
-  <p class="contact">${contact}</p>
+  ${contact}
+  ${objective ? `<p class="objective">${esc(objective)}</p>` : ''}
 
   <h2>Education</h2>
   ${job(esc(education.degree), `${esc(education.school)}, ${esc(education.location)}`, `Aug 2023 – May 2027 (expected)`, [
