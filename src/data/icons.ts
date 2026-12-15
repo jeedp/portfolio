@@ -46,7 +46,6 @@ export const brands: Record<string, Brand> = {
   'Java': { title: 'Java', hex: '#e76f00', letters: 'J' },
   'Laragon': { title: 'Laragon', hex: '#0e83cd', letters: 'L' },
   'Claude': si(siClaude),
-  'ChatGPT': { title: 'ChatGPT', hex: '#10a37f', letters: 'G' },
   'PlatformIO': si(siPlatformio),
   '.NET Framework': si(siDotnet),
   'Windows Forms': { ...si(siDotnet), title: 'Windows Forms' },
