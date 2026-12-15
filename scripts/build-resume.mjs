@@ -4,7 +4,7 @@
 //   npm run resume            -> public/resume.pdf  (public: no phone number; served by the website)
 //   npm run resume:private    -> private/Jed-Padro-Resume.pdf  (adds phone, location and the objective from resume.private.json)
 //
-// Options: --private (phone, location and objective from resume.private.json), --a4 (A4 paper instead of Letter), --out <file>.
+// Options: --private (phone, location and objective from resume.private.json), --letter (US Letter instead of the default A4), --out <file>.
 // The internship is covered by a non-disclosure agreement: keep its bullets general.
 // Needs Chrome or Edge; set CHROME_PATH if it is not found.
 import { writeFileSync, existsSync, mkdirSync, readFileSync, statSync } from 'node:fs'
@@ -18,7 +18,7 @@ const isPrivate = args.includes('--private')
 const out = resolve(args.includes('--out') ? args[args.indexOf('--out') + 1] : (isPrivate ? 'private/Jed-Padro-Resume.pdf' : 'public/resume.pdf'))
 
 const { profile, certificates, education, seniorHigh, scholarship } = await import('../src/data/profile.ts')
-const isA4 = args.includes('--a4')
+const isA4 = !args.includes('--letter')
 // A4 is 0.23 in narrower than Letter: its side margins shrink to match, so lines wrap the same on both.
 const paper = isA4 ? { name: 'A4', width: '210mm', height: '297mm', side: '0.5in' } : { name: 'Letter', width: '8.5in', height: '11in', side: '0.6in' }
 const priv = isPrivate && existsSync('resume.private.json') ? JSON.parse(readFileSync('resume.private.json', 'utf8')) : {}
