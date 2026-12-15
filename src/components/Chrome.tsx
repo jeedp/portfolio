@@ -25,9 +25,9 @@ export function SectionTitle({ id, title, subtitle }: { id: string; title: strin
   )
 }
 
-const navIcons = { work: Briefcase, about: User, experience: Milestone, contact: Mail }
+const navIcons = { projects: Briefcase, about: User, experience: Milestone, contact: Mail }
 
-const sections = ['work', 'about', 'experience', 'contact'] as const
+const sections = ['projects', 'about', 'experience', 'contact'] as const
 
 /**
  * The top bar. It stays pinned while the page scrolls: once the page has moved it slims down and gets a hairline,

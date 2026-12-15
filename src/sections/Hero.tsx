@@ -48,14 +48,14 @@ function Spread({ i, ready, children }: { i: number; ready: boolean; children: R
  * All four projects in one crowded composition, every piece a real screen: the kiosk's home screen, a route and
  * its QR hand-off; the flood-rerouting road graph; the parking dashboard and its Bluetooth controls; TrainSMART's
  * login, profile chart and a workout in progress. On load the pieces spread out from the centre; they sit at angles,
- * spill over the panel's edges and fan out a little more on hover. Links to Selected Work.
+ * spill over the panel's edges and fan out a little more on hover. Links to Projects.
  */
 function Collage({ ready }: { ready: boolean }) {
   const byId = (id: string) => projects.find(p => p.id === id)!
   const [kiosk, jeepney, parking, trainsmart] = [byId('wayfinding'), byId('jeepney'), byId('parking'), byId('trainsmart')]
   const piece = 'absolute transition-transform duration-700 ease-out-expo'
   return (
-    <a href="#work" className="group block" aria-label={`Selected work: ${projects.length} projects. Go to the projects.`}>
+    <a href="#projects" className="group block" aria-label={`${projects.length} projects. Go to the projects.`}>
       {/* The panel is only a backdrop: the screens crowd it and spill over its edges. */}
       <div className="relative aspect-[5/4] rounded-[8px] bg-panel">
         {/* Back layer */}
@@ -126,7 +126,7 @@ function Collage({ ready }: { ready: boolean }) {
         </Spread>
       </div>
       <div className="mt-14 flex items-end justify-between gap-6 px-1">
-        <p className="eyebrow"><span aria-hidden="true" className="mr-2 inline-block size-1.5 rounded-full bg-accent align-middle" />Selected work · {projects.length} projects</p>
+        <p className="eyebrow"><span aria-hidden="true" className="mr-2 inline-block size-1.5 rounded-full bg-accent align-middle" />{projects.length} projects</p>
         <span className="inline-flex shrink-0 items-center gap-1.5 text-[15px] font-medium text-accent-text">
           See all <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
         </span>

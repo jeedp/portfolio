@@ -138,8 +138,8 @@ export function Work() {
   }, [])
 
   return (
-    <section aria-labelledby="work" className="py-20 md:py-28">
-      <SectionTitle id="work" title="Selected Work" subtitle="Four projects I’ve built, alone and in teams." />
+    <section aria-labelledby="projects" className="py-20 md:py-28">
+      <SectionTitle id="projects" title="Selected Projects" subtitle="Four projects I’ve built, alone and in teams." />
 
       <div className="grid gap-16 lg:grid-cols-12 lg:gap-12">
         <nav aria-label="Projects" className="hidden lg:col-span-3 lg:block">
