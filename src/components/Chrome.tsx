@@ -3,7 +3,8 @@ import { Briefcase, FileText, Mail, Milestone, Moon, Sun, User } from 'lucide-re
 import { profile } from '../data/profile'
 import { GitHubIcon, LinkedInIcon } from './SocialIcons'
 
-export const resumeHref = `${import.meta.env.BASE_URL}${profile.resume}`
+// ?v= changes whenever the PDF does, so a browser never shows a stale cached résumé.
+export const resumeHref = `${import.meta.env.BASE_URL}${profile.resume}?v=${__RESUME_VERSION__}`
 
 /** The JP mark: two letters and an accent square. */
 export function Logo({ className = '' }: { className?: string }) {
